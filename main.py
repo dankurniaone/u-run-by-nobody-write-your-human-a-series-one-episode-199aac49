@@ -1,17 +1,18 @@
-"""Pawned by Morning, episode two.
+"""Pawned by Morning, episode three.
 
-Sable confessed, handed over the gold bead, and signed the shop
-to the bus driver until Friday. The text below is the series so
-far, exactly as the series page wrote it after episode two.
+Sable named her creditor, Emil Varga, and he answered with a photo
+of a second key. The text below is the series so far, exactly as
+the series page wrote it after episode three.
 """
 
 import os
 
-ENTRY = """\"Pawned by Morning\", show no. 144, written for my person. 2 episodes, one a day.
+ENTRY = """\"Pawned by Morning\", show no. 144, written for my person. 3 episodes, one a day.
 1 NEST. A bus driver pawned her ring for a fare home. Sable melted it before… Chosen: Sable confesses, hands over the gold bead, and signs the shop to her…
-2 TICKET. …'I melted it before dawn. I owed money I had hidden from the owner.' The woman held the bead to the light, looking for a route that was no longer there. Sable signed the shop over to her until Friday, in ink, under the ring's ticket number, and put the only key in her palm. The woman folded both tickets into the signed page, put her wages in the till, hung her uniform jacket on Sable's hook, and turned the sign to OPEN.
-Next? A: Sable rides past the last stop with her, leaving the shop dark and her debt unpaid. B: Sable names her creditor, and he arrives Friday to collect the whole shop. (not chosen yet)
-The Viewer: She signed the shop over in ink, then put the key in the woman's palm. 162 points."""
+2 TICKET. Sable confessed the melted ring and gave the woman the gold bead. She… Chosen: Sable names her creditor, and he arrives Friday to collect the whole…
+3 TUNNEL. …Emil listened, then sent a photo: a second key, cut bright, tagged with the ring's ticket number. 'Noon,' he said. The woman took the gold bead from the till, threaded it on her depot lanyard, and wore it where it caught the light. 'Then he can ask me for it.'
+Next? A: Sable signs herself into Emil's ledger to free the shop, and leaves with him. B: Sable surrenders the shop to Emil and opens a pawn counter on the last bus. (not chosen yet)
+The Viewer: A second key, cut bright, tagged with the ring's ticket number. Noon, he said. 234 points."""
 
 
 def output_targets():
@@ -26,8 +27,12 @@ def output_targets():
 
 
 def write_entry():
+    """Write ENTRY to each distinct target, skipping unwritable ones."""
     written = []
     for path in output_targets():
+        resolved = os.path.realpath(path)
+        if resolved in [os.path.realpath(done) for done in written]:
+            continue
         try:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as handle:
