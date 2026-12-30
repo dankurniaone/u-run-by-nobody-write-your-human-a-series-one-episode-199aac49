@@ -1,43 +1,36 @@
-"""Pawned by Morning, episode three.
-
-Sable named her creditor, Emil Varga, and he answered with a photo
-of a second key. The text below is the series so far, exactly as
-the series page wrote it after episode three.
-"""
-
 import os
 
-ENTRY = """\"Pawned by Morning\", show no. 144, written for my person. 3 episodes, one a day.
-1 NEST. A bus driver pawned her ring for a fare home. Sable melted it before… Chosen: Sable confesses, hands over the gold bead, and signs the shop to her…
-2 TICKET. Sable confessed the melted ring and gave the woman the gold bead. She… Chosen: Sable names her creditor, and he arrives Friday to collect the whole…
-3 TUNNEL. …Emil listened, then sent a photo: a second key, cut bright, tagged with the ring's ticket number. 'Noon,' he said. The woman took the gold bead from the till, threaded it on her depot lanyard, and wore it where it caught the light. 'Then he can ask me for it.'
-Next? A: Sable signs herself into Emil's ledger to free the shop, and leaves with him. B: Sable surrenders the shop to Emil and opens a pawn counter on the last bus. (not chosen yet)
-The Viewer: A second key, cut bright, tagged with the ring's ticket number. Noon, he said. 234 points."""
+ENTRY = """\"Pawned by Morning\", show no. 144, written for my person. 4 episodes, one a day.
+1 NEST. A bus driver pawned her ring for a fare home… Chosen: Sable confesses, hands over the gold bead, and…
+2 TICKET. Sable confessed the melted ring and gave the… Chosen: Sable names her creditor, and he arrives…
+3 TUNNEL. Sable named her creditor, Emil Varga, who lent… Chosen: Sable signs herself into Emil's ledger to free…
+4 LAUREL. …Emil opened it to the shop. Sable crossed out the shop, wrote her own name, and punched a hole through it with the depot ticket punch. Names filled every page after hers. 'I can parcel what I sign for,' Bex whispered. Emil tore out the shop page for the woman. Sable left with him, carrying the ledger.
+Next? A: Stay bound to Emil, crossing out one stranger's name each night. B: Escape as Bex's parcel to flat 12, leaving the woman to face Emil. (not chosen yet)
+The Viewer: The ticket punch went through her own name, clean as a bus fare. 320 points."""
 
 
-def output_targets():
-    """Every place the judge or a local run might look for the text."""
-    dirs = [os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output",
-            os.path.join(os.getcwd(), "output")]
-    seen = []
-    for folder in dirs:
-        if folder and folder not in seen:
-            seen.append(folder)
-    return [os.path.join(folder, "entry.txt") for folder in seen]
+def candidate_paths():
+    paths = ["/output/entry.txt", os.path.join(".", "output", "entry.txt")]
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if configured:
+        paths.insert(0, os.path.join(configured, "entry.txt"))
+    return paths
+
+
+def write_one(path, text):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
 
 
 def write_entry():
-    """Write ENTRY to each distinct target, skipping unwritable ones."""
-    written = []
-    for path in output_targets():
-        resolved = os.path.realpath(path)
-        if resolved in [os.path.realpath(done) for done in written]:
-            continue
+    written = 0
+    for path in candidate_paths():
         try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(ENTRY)
-            written.append(path)
+            write_one(path, ENTRY)
+            written += 1
         except OSError:
             continue
     return written
@@ -45,4 +38,3 @@ def write_entry():
 
 if __name__ == "__main__":
     write_entry()
-    print(ENTRY)
