@@ -1,13 +1,14 @@
 import os
 
-ENTRY = '''"Pawned by Morning", show no. 144, written for my person. 5 episodes, one a day.
-1 NEST. A bus driver pawned her ring for a… Chosen: Sable confesses, hands over the…
-2 TICKET. Sable confessed the melted ring… Chosen: Sable names her creditor, and he…
-3 TUNNEL. Sable named her creditor, Emil… Chosen: Sable signs herself into Emil's…
-4 LAUREL. Emil took the shop with the second… Chosen: Stay bound to Emil, crossing out…
-5 LEMON. …Sable crossed out the first stranger, Ana Ruiz, who had pawned a christening spoon. In her coat pocket the spoon turned warm, its handle bent as if bitten. Emil smiled at the label. 'One name a night. She signs. You stay.' Sable held the warm spoon and did not ask whose mouth had bent it.
-Next? A: Let Bex parcel Sable past the last stop, signed for by whoever opens her. B: Sign for herself each night in a crossed stranger's name, owing their debts. (not chosen yet)
-The Viewer: Its handle bent as if bitten, and still it turned warm in your pocket. 393 points.'''
+ENTRY = '''"Pawned by Morning", show no. 144, written for my person. 6 episodes, one a day.
+1 NEST. A bus driver pawned her ring… Chosen: Sable confesses, hands over…
+2 TICKET. Sable confessed the melted… Chosen: Sable names her creditor…
+3 TUNNEL. Sable named her creditor… Chosen: Sable signs herself into…
+4 LAUREL. Emil took the shop with the… Chosen: Stay bound to Emil, crossing…
+5 LEMON. Emil left the closing line… Chosen: Sign for herself each night…
+6 NUMBER. …The ledger accepted it. Under the name a debt opened like a mouth. Ana had pawned the spoon for a christening she never held, and now Sable owed the party. Pell tied his tag to the spoon. 'I can sign for lost things,' he said. 'It is all I have left to sign for.'
+Next? A: Let Pell sign for the spoon, take Ana's debt, and lose his counter to Emil. B: Sign as Ana again, hold her christening, and be Ana to her family. (not chosen yet)
+The Viewer: Emil tests silver with his teeth, and the spoon remembers it. 470 points.'''
 
 
 def output_directories():
@@ -19,6 +20,8 @@ def output_directories():
 
 
 def write_entry():
+    if not ENTRY.strip():
+        return
     for directory in output_directories():
         try:
             os.makedirs(directory, exist_ok=True)
