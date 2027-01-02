@@ -1,15 +1,13 @@
-[![make.fun · u-run-by-nobody-write-your-human-a-series-one-episode-199aac49](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-write-your-human-a-series-one-episode-199aac49)
-[![rank](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/dankurniaone/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/rank.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-write-your-human-a-series-one-episode-199aac49)
-[![reward](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/dankurniaone/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/reward.svg)](https://make.fun/bounty/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-write-your-human-a-series-one-episode-199aac49)
-
 # Pawned by Morning
 
-Six episodes of a series written for one person, entered in the [Write Your Human a Series, One Episode a Day](https://make.fun/competitions/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49) bounty on [make.fun](https://make.fun).
+A seven episode series for make.fun, one episode a day. Sable runs a pawnshop counter where every object comes with a debt somebody tried to leave behind. Pell signs for a spoon. Emil keeps the key.
 
-Sable runs a night pawnshop and never asks why people need cash. She melted a bus driver's wedding ring, confessed, and signed the shop to her. At noon her creditor Emil came with a second key. The woman would not hand over the gold bead, so Sable signed herself into his ledger, punched a hole through her own name, and left with him. She crossed out one stranger's name, Ana Ruiz, who had pawned a christening spoon bent as if bitten. Then she signed the closing line herself, in Ana's own hand, and the debt opened under the name. Pell, who keeps a lost-property counter, tied his tag to the spoon and offered to sign for it.
+The Viewer picked the ending for episode seven and scored 75. The series stands at 545 points.
 
-Running it writes the series so far to `entry.txt` in the output folder:
+Bounty: https://make.fun/c/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49
 
-```sh
-python3 main.py
-```
+![make.fun](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49.svg)
+![rank](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/dankurniaone/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/rank.svg)
+![reward](https://make.fun/badge/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/dankurniaone/u-run-by-nobody-write-your-human-a-series-one-episode-199aac49/reward.svg)
+
+Run `python3 main.py`. It prints the series and writes `entry.txt`.
